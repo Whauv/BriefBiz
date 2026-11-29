@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { Bell, Bookmark, Home, Radar, Search, User } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { motion } from "motion/react";
 
 import { useUnreadCount } from "../hooks/useUnreadCount";
 import { useAppStore } from "../store/AppStore";
@@ -51,14 +52,19 @@ export function AppShell({ children }: AppShellProps) {
           <button
             type="button"
             onClick={() => navigate("/profile")}
-            className="relative ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5"
+            className="relative ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-colors hover:bg-white/10"
             aria-label={isAuthenticated ? "Open profile and notifications" : "Open sign in"}
           >
             <Bell className="h-5 w-5" />
             {isAuthenticated && unreadCount > 0 ? (
-              <span className="absolute -right-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-amber-300 px-1 text-[10px] font-bold text-slate-950">
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                className="absolute -right-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-amber-300 px-1 text-[10px] font-bold text-slate-950"
+              >
                 {unreadCount}
-              </span>
+              </motion.span>
             ) : null}
           </button>
           <div className="hidden min-w-0 items-center gap-3 md:flex">
