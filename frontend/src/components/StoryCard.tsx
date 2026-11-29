@@ -1,10 +1,12 @@
 import { BookmarkPlus, Clock3, MoveHorizontal } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 
 import type { Article } from "../types";
 import { companySlug } from "../utils/slug";
 import { AudioButton } from "./AudioButton";
+import { BorderTrail } from "./motion-primitives/border-trail";
+import { GlowEffect } from "./motion-primitives/glow-effect";
 import { StatusPill } from "./StatusPill";
 
 interface StoryCardProps {
@@ -26,8 +28,24 @@ export function StoryCard({ article, onOpen, onBookmark, onDismiss }: StoryCardP
           onDismiss();
         }
       }}
-      className="relative overflow-hidden rounded-[2.25rem] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(110,231,183,0.14),transparent_35%),linear-gradient(180deg,rgba(15,23,42,0.92),rgba(2,6,23,0.98))] p-6 shadow-glow"
+      whileHover={{ scale: 1.01 }}
+      whileTap={{ scale: 0.98 }}
+      className="group relative overflow-hidden rounded-[2.25rem] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(110,231,183,0.14),transparent_35%),linear-gradient(180deg,rgba(15,23,42,0.92),rgba(2,6,23,0.98))] p-6 shadow-glow"
     >
+      <GlowEffect
+        colors={["#10b981", "#0ea5e9", "#6366f1", "#10b981"]}
+        mode="breathe"
+        blur="strongest"
+        scale={0.9}
+        duration={6}
+        className="opacity-0 transition-opacity duration-500 group-hover:opacity-40"
+      />
+      <BorderTrail
+        size={80}
+        className="bg-gradient-to-l from-emerald-300 via-sky-400 to-transparent"
+        transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
+      />
+
       {article.image_url ? (
         <div
           className="absolute inset-x-0 top-0 h-40 bg-cover bg-center opacity-25"
@@ -63,7 +81,7 @@ export function StoryCard({ article, onOpen, onBookmark, onDismiss }: StoryCardP
             <Link
               key={company}
               to={`/companies/${companySlug(company)}`}
-              className="rounded-full border border-white/10 bg-white/10 px-3 py-2 text-sm text-white"
+              className="rounded-full border border-white/10 bg-white/10 px-3 py-2 text-sm text-white transition-colors hover:bg-white/20"
             >
               {company}
             </Link>

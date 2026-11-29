@@ -1,8 +1,12 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { BookmarkCheck, RotateCcw, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { DeepDiveModal } from "../components/DeepDiveModal";
+import { LoadingSkeleton } from "../components/LoadingSkeleton";
+import { AnimatedGroup } from "../components/motion-primitives/animated-group";
+import { TextEffect } from "../components/motion-primitives/text-effect";
+import { TextShimmer } from "../components/motion-primitives/text-shimmer";
 import { Panel } from "../components/Panel";
 import { StatCard } from "../components/StatCard";
 import { StoryCard } from "../components/StoryCard";
@@ -27,17 +31,37 @@ export function FeedPage() {
     <div className="space-y-6">
       <section className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="max-w-3xl">
-          <p className="text-sm uppercase tracking-[0.35em] text-emerald-200/70">Global startup pulse</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white md:text-5xl">
+          <TextEffect
+            as="p"
+            per="char"
+            preset="blur"
+            speedReveal={2}
+            className="text-sm uppercase tracking-[0.35em] text-emerald-200/70"
+          >
+            Global startup pulse
+          </TextEffect>
+          <TextEffect
+            as="h1"
+            per="word"
+            preset="fade-in-blur"
+            delay={0.2}
+            className="mt-3 text-4xl font-semibold tracking-tight text-white md:text-5xl"
+          >
             Swipe through the business stories that actually move markets.
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-slate-300">
-            BriefBiz turns heavyweight startup and business reporting into fast, high-signal cards with a founder lens.
-            Swipe right to save, left to dismiss, and tap any card to open the deep dive.
-          </p>
+          </TextEffect>
+          <TextEffect
+            as="p"
+            per="word"
+            preset="fade"
+            delay={0.5}
+            speedReveal={2}
+            className="mt-4 max-w-2xl text-base leading-8 text-slate-300"
+          >
+            BriefBiz turns heavyweight startup and business reporting into fast, high-signal cards with a founder lens. Swipe right to save, left to dismiss, and tap any card to open the deep dive.
+          </TextEffect>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-3 lg:grid-cols-1">
+        <AnimatedGroup preset="blur-slide" className="grid gap-3 md:grid-cols-3 lg:grid-cols-1">
           <StatCard label="Saved stories" value={bookmarks.length.toString()} icon={<BookmarkCheck className="h-5 w-5" />} />
           <StatCard label="Dismissed today" value={dismissed.length.toString()} icon={<Sparkles className="h-5 w-5" />} />
           <button
@@ -51,12 +75,19 @@ export function FeedPage() {
             <div className="text-sm uppercase tracking-[0.24em] text-slate-400">Reset deck</div>
             <div className="mt-2 text-lg font-semibold text-white">Bring skipped stories back</div>
           </button>
-        </div>
+        </AnimatedGroup>
       </section>
 
       {isLoading ? (
-        <section className="rounded-[2rem] border border-white/10 bg-white/5 p-10 text-center text-slate-300">
-          Loading your briefing deck...
+        <section className="rounded-[2rem] border border-white/10 bg-white/5 p-10 text-center">
+          <TextShimmer
+            as="p"
+            duration={1.5}
+            className="text-lg [--base-color:#94a3b8] [--base-gradient-color:#e2e8f0]"
+          >
+            Loading your briefing deck...
+          </TextShimmer>
+          <LoadingSkeleton />
         </section>
       ) : (
         <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -86,29 +117,29 @@ export function FeedPage() {
           <aside className="space-y-4">
             <Panel className="p-6">
               <div className="text-xs uppercase tracking-[0.3em] text-slate-400">Funding Radar</div>
-              <div className="mt-3 space-y-4">
+              <AnimatedGroup preset="blur-slide" className="mt-3 space-y-4">
                 {fundingArticles.slice(0, 3).map((article) => (
                   <button
                     type="button"
                     key={article.id}
                     onClick={() => setSelectedArticle(article)}
-                    className="w-full rounded-3xl border border-white/10 bg-slate-950/50 p-4 text-left"
+                    className="w-full rounded-3xl border border-white/10 bg-slate-950/50 p-4 text-left transition hover:bg-slate-950/80"
                   >
                     <div className="text-sm text-emerald-200">{article.companies[0]}</div>
                     <div className="mt-1 text-lg font-semibold text-white">{article.amount ?? "New round"}</div>
                     <p className="mt-2 text-sm leading-6 text-slate-300">{article.summary_60w.slice(0, 120)}...</p>
                   </button>
                 ))}
-              </div>
+              </AnimatedGroup>
             </Panel>
 
             <Panel className="p-6">
               <div className="text-xs uppercase tracking-[0.3em] text-slate-400">How to use</div>
-              <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+              <AnimatedGroup preset="fade" className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
                 <p>Swipe right to bookmark an article for later.</p>
                 <p>Swipe left to clear it from the current deck.</p>
                 <p>Tap any story to open the deep-dive view with key players and market impact.</p>
-              </div>
+              </AnimatedGroup>
             </Panel>
           </aside>
         </section>
